@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pour toi ❤️</title>
+  <style>
+    /* Style général & fond à carreaux beige */
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Georgia', serif;
+      background-color: #f3ede4;
+      background-image: 
+        linear-gradient(90deg, rgba(255,255,255,0.4) 50%, transparent 50%),
+        linear-gradient(rgba(255,255,255,0.4) 50%, transparent 50%);
+      background-size: 60px 60px;
+      color: #4a352f;
+      text-align: center;
+    }
+
+    .screen {
+      display: none;
+      max-width: 750px;
+      padding: 20px;
+      animation: fadeIn 0.4s ease;
+    }
+    .screen.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    button, .btn-back {
+      background-color: #5c3d37;
+      color: white;
+      border: none;
+      padding: 10px 28px;
+      border-radius: 25px;
+      font-size: 14px;
+      letter-spacing: 1px;
+      cursor: pointer;
+      margin-top: 25px;
+      transition: transform 0.2s;
+    }
+    button:hover { transform: scale(1.05); }
+
+    /* Grille de menu de l'enveloppe ouverte */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 15px;
+      margin-top: 20px;
+      max-width: 450px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .card-link {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+    .card-link:hover { transform: translateY(-4px); }
+
+    /* Lettre */
+    .letter-box {
+      background: #fffdf9;
+      padding: 35px;
+      border-radius: 6px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+      line-height: 1.6;
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* Polaroïds (adapté pour 4 photos) */
+    .polaroids {
+      display: flex;
+      gap: 18px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 20px;
+    }
+    .polaroid {
+      background: white;
+      padding: 10px 10px 20px 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+      width: 145px;
+      transition: transform 0.2s;
+    }
+    .polaroid:hover {
+      transform: scale(1.05) rotate(0deg) !important;
+      z-index: 2;
+    }
+    .polaroid img {
+      width: 100%;
+      height: 145px;
+      object-fit: cover;
+    }
+    .polaroid p {
+      margin: 10px 0 0 0;
+      font-style: italic;
+    }
+    .polaroid:nth-child(1) { transform: rotate(-4deg); }
+    .polaroid:nth-child(2) { transform: rotate(2deg); }
+    .polaroid:nth-child(3) { transform: rotate(-2deg); }
+    .polaroid:nth-child(4) { transform: rotate(4deg); }
+
+    /* Design de la petite télé rétro */
+    .tv-frame {
+      background: #8c5a4a;
+      padding: 18px 22px 20px 18px;
+      border-radius: 20px;
+      border: 4px solid #5c3d37;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      position: relative;
+      margin-top: 35px;
+    }
+
+    /* Les antennes */
+    .tv-frame::before {
+      content: '';
+      position: absolute;
+      top: -32px;
+      left: 50%;
+      width: 45px;
+      height: 30px;
+      border-left: 3px solid #5c3d37;
+      border-bottom: 3px solid #5c3d37;
+      transform: translateX(-50%) rotate(-45deg);
+    }
+
+    .tv-screen {
+      width: 300px;
+      height: 170px;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #000;
+      border: 4px solid #3a231e;
+    }
+
+    .tv-knobs {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .knob {
+      width: 22px;
+      height: 22px;
+      background: #d9c5b2;
+      border-radius: 50%;
+      border: 3px solid #5c3d37;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ÉCRAN 1 : ENVELOPPE FERMÉE -->
+  <section id="closed" class="screen active">
+    <h2>Tu as reçu un courrier !</h2>
+    <div style="background:#4f2d28; width:280px; height:180px; margin:20px auto; border-radius:6px; display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 10px 25px rgba(0,0,0,0.2);" onclick="show('menu')">
+      <div style="width:55px; height:55px; border-radius:50%; background:#c9a24b; color:#4f2d28; font-weight:bold; display:flex; align-items:center; justify-content:center; font-size:20px;">♥</div>
+    </div>
+    <p><small>(Clique sur le sceau de cire pour ouvrir !)</small></p>
+  </section>
+
+  <!-- ÉCRAN 2 : ENVELOPPE OUVERTE (MENU) -->
+  <section id="menu" class="screen">
+    <h2>Qu'est-ce que tu veux voir ?</h2>
+    <div class="menu-grid">
+      <div class="card-link" onclick="show('letter')">💌<br>La lettre</div>
+      <div class="card-link" onclick="show('polaroids')">📸<br>Nos souvenirs</div>
+      <div class="card-link" onclick="show('music')">📺<br>Notre chanson</div>
+      <div class="card-link" onclick="show('surprise')">🎁<br>Surprise !</div>
+    </div>
+  </section>
+
+  <!-- ÉCRAN 3 : LA LETTRE -->
+  <section id="letter" class="screen">
+    <div class="letter-box">Joyeux Noël mon coeur, profite avec ta famille, je pense fort à toi !!!
+Gros bisous <3</div>
+    <button class="btn-back" onclick="show('menu')">RETOUR</button>
+  </section>
+
+  <!-- ÉCRAN 4 : POLAROÏDS (4 PHOTOS) -->
+  <section id="polaroids" class="screen">
+    <h2>Quelques photos de nous !</h2>
+    <div class="polaroids">
+      <div class="polaroid">
+        <img src="photo1.jpeg" alt="Souvenir 1">
+        <p>Toujours</p>
+      </div>
+      <div class="polaroid">
+        <img src="photo2.jpeg" alt="Souvenir 2">
+        <p>à tes</p>
+      </div>
+      <div class="polaroid">
+        <img src="photo3.jpeg" alt="Souvenir 3">
+        <p>côtés</p>
+      </div>
+      <div class="polaroid">
+        <img src="photo4.jpeg" alt="Souvenir 4">
+        <p>❤️</p>
+      </div>
+    </div>
+    <button class="btn-back" onclick="show('menu')">RETOUR</button>
+  </section>
+
+  <!-- ÉCRAN 5 : MUSIQUE (DANS UNE PETITE TÉLÉ) -->
+  <section id="music" class="screen">
+    <h2>Notre chanson préférée !</h2>
+    
+    <div class="tv-frame">
+      <div class="tv-screen">
+        <iframe id="yt-player" width="100%" height="100%" 
+          src="https://www.youtube.com/embed/WudXzTex5JQ?si=EvvF4tU-6WoG1eBN" 
+          title="YouTube video player" 
+          frameborder="0" 
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+          referrerpolicy="strict-origin-when-cross-origin" 
+          allowfullscreen>
+        </iframe>
+      </div>
+      <div class="tv-knobs">
+        <div class="knob"></div>
+        <div class="knob"></div>
+      </div>
+    </div>
+
+    <br>
+    <button class="btn-back" onclick="stopVideoAndBack()">RETOUR</button>
+  </section>
+
+  <!-- ÉCRAN 6 : SURPRISE -->
+<section id="surprise" class="screen">
+  <div style="background:#d99b96; color:#3b2623; padding:25px 35px; border-radius:25px; max-width:450px; margin:0 auto; box-shadow:0 8px 20px rgba(0,0,0,0.08);">
+    <h2>Je t'aime</h2>
+    <p>Un bon pour une journée au spa d'Enghien avec moi :)))</p>
+    <p>Supplément massage d'une heure !</p>
+  </div>
+  <button class="btn-back" onclick="show('menu')">RETOUR</button>
+</section>
+
+  <script>
+    function show(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function stopVideoAndBack() {
+      const iframe = document.getElementById('yt-player');
+      // Réinitialise le lecteur pour couper la musique en quittant la page
+      iframe.src = iframe.src;
+      show('menu');
+    }
+  </script>
+</body>
+</html>
